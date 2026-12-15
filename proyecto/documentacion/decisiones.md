@@ -1,7 +1,7 @@
 # Decisiones de mi sitio
 
 **Emprendimiento:** altima.str
-**Fecha:** 4 de noviembre · **Última corrección:** 24 de noviembre (sitio en producción en [altimastr.free.nf](https://altimastr.free.nf))
+**Fecha:** 4 de noviembre · **Última corrección:** 15 de diciembre (sitio en producción en [altimastr.free.nf](https://altimastr.free.nf))
 
 ## 1. Plugins (10 pts)
 
@@ -79,6 +79,11 @@ gantt
 | MailPoet pasa a la etapa 2 | MailPoet para el formulario de novedades | Sin envío de correo nativo en InfinityFree, MailPoet no puede mandar newsletters. Mientras tanto, el bloque "Entérate primero de cada drop" lleva a Instagram, que es donde hoy vende altima.str. El tema ya muestra el formulario de MailPoet apenas el plugin esté instalado. | `front-page.php` (sección 5) y `plan-de-continuidad.md` |
 | Agregué la página Nosotros | Estaba en "páginas para después" | La Entrega 1 pedía Inicio · Nosotros · Blog en el menú; la mantuve y la integré al diseño del tema. | Menú principal del sitio |
 | AddToAny solo en entradas | Se mostraba en todas las páginas | En Inicio y Contacto los botones de compartir distraían de la llamada a la acción. Quedó con WhatsApp, Facebook, X y correo. | Ajustes > AddToAny |
-| Colección como vitrina sin carro | Igual que en el plan | Se confirmó: cada gorra lleva a "Consultar" (Contacto). La tienda con carro queda para WooCommerce en la etapa 2. | Página Colección |
+| Colección como vitrina sin carro | Igual que en el plan | Se confirmó para el checkpoint: cada gorra lleva a "Consultar" (Contacto). Se reemplazó el 15 de diciembre (ver fila siguiente). | Página Colección |
+| **Carrito con pedido por WhatsApp** (15 dic, tema 1.5) | "Consultar" en cada gorra y el carrito en "páginas para después" | Mis clientes ya compran por mensaje; un carrito liviano en JavaScript (sin plugins) permite elegir varias gorras y tallas y enviar el pedido completo por WhatsApp. No cobra: el pago en línea con WooCommerce sigue en la etapa 2, porque InfinityFree no es apto para cobrar. | Commit "Tema altima-str 1.5" y `assets/js/carrito.js` |
+| Banner del inicio a todo el ancho (15 dic, tema 1.5) | Hero en una caja con la foto de una gorra | Más impacto visual en la portada; en celular la foto pasa arriba y el texto abajo. | `front-page.php` y `style.css` |
+| Video de identidad en Nosotros (15 dic) | Solo texto | Mostrar que una misma gorra se adapta a cualquier estilo y que estamos para ayudar a elegir. | Página Nosotros y `proyecto/medios/` |
+| Sección Comunidad en el Blog (15 dic, temas 1.6 y 1.7) | Solo entradas | Mostrar outfits, reseñas y opiniones. Como es una maqueta, el contenido es **de ejemplo** (ficticio y con fotos generadas con IA) y lo dice un aviso visible. | Página Blog e `index.php` |
+| Página 404 propia (15 dic, tema 1.8) | Una URL inexistente mostraba el Blog vacío | Orientar al visitante con enlaces al inicio, la colección y contacto. | `404.php` |
 
-**Decisión:** continúo con mi propuesta de tema propio. El tema `altima-str` está activo en InfinityFree, se ve la identidad de DESIGN.md en escritorio y celular, y las 6 páginas y 3 entradas funcionan. No fue necesario activar el plan B del tema (Kadence o Blocksy); sí activé los planes B de correo (WP Mail SMTP) y de compatibilidad (actualizar WordPress), y MailPoet queda para la etapa 2.
+**Decisión:** continúo con mi propuesta de tema propio (hoy en la versión 1.8). El tema `altima-str` está activo en InfinityFree, se ve la identidad de DESIGN.md en escritorio y celular, y las 6 páginas y 3 entradas funcionan. No fue necesario activar el plan B del tema (Kadence o Blocksy); sí activé los planes B de correo (WP Mail SMTP) y de compatibilidad (actualizar WordPress), y MailPoet queda para la etapa 2.

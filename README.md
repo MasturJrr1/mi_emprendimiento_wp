@@ -11,11 +11,11 @@ Tienda de gorras New Era originales para la comunidad streetwear en Chile, lleva
 
 ## Contexto de la web
 
-altima.str vende gorras New Era originales: fitted 59FIFTY de colección, ediciones especiales y modelos casuales 9FORTY. Su cliente es Carlos, 25 años, que descubre gorras en Instagram y TikTok, compra desde el celular y necesita estar seguro de que la gorra es original y de qué talla pedir. El sitio resuelve esas dudas antes de la compra: muestra la colección con precio, talla y stock, explica autenticidad, tallas y envíos, y publica guías en el blog. Cuando Carlos llega, queremos que encuentre su gorra y **la consulte** (formulario de contacto o WhatsApp); la compra con carro queda para la etapa 2.
+altima.str vende gorras New Era originales: fitted 59FIFTY de colección, ediciones especiales y modelos casuales 9FORTY. Su cliente es Carlos, 25 años, que descubre gorras en Instagram y TikTok, compra desde el celular y necesita estar seguro de que la gorra es original y de qué talla pedir. El sitio resuelve esas dudas antes de la compra: muestra la colección con precio, talla y stock, explica autenticidad, tallas y envíos, y publica guías en el blog. Cuando Carlos llega, queremos que encuentre su gorra, **la agregue al carrito con su talla y envíe el pedido por WhatsApp** (o consulte por el formulario de contacto). El pago en línea con WooCommerce queda para la etapa 2.
 
 ## Mi tema
 
-**Tema propio:** `altima-str` (versión 1.4), construido desde `tema-base/` con los colores, tipografías y componentes de `DESIGN.md` y del prototipo de Stitch.
+**Tema propio:** `altima-str` (versión 1.8), construido desde `tema-base/` con los colores, tipografías y componentes de `DESIGN.md` y del prototipo de Stitch.
 
 - Código del tema: [`proyecto/mi-tema/`](proyecto/mi-tema/)
 - Tema listo para instalar: [`proyecto/altima-str.zip`](proyecto/altima-str.zip)
@@ -23,14 +23,16 @@ altima.str vende gorras New Era originales: fitted 59FIFTY de colección, edicio
 | Archivo | Qué hace |
 |---|---|
 | `style.css` | Variables de DESIGN.md (café, azul marino, rosa, hueso; Alfa Slab One e Inter) y todos los estilos, incluido el responsive. |
-| `functions.php` | Igual que `tema-base/` (menú, imagen destacada, `title-tag` y carga del CSS), con un solo cambio: el CSS se carga con la versión del tema en vez de "0.1", para que el navegador no muestre estilos antiguos después de cada actualización. |
-| `header.php` | Franja de envíos, logo ALTIMA.STR, menú principal con hamburguesa en celular (sin JavaScript) y carga de las fuentes. |
+| `functions.php` | Igual que `tema-base/` (menú, imagen destacada, `title-tag` y carga del CSS), con dos cambios: el CSS se carga con la versión del tema en vez de "0.1", para que el navegador no muestre estilos antiguos después de cada actualización, y carga el script del carrito (`assets/js/carrito.js`) en el footer y con `defer`. |
+| `header.php` | Franja de envíos, logo ALTIMA.STR, menú principal con hamburguesa en celular (sin JavaScript), botón del carrito con contador y carga de las fuentes. |
 | `footer.php` | Sellos de confianza, columnas Tienda, Ayuda y altima.str, redes y frase "Pa' usar o pa' guardar." |
-| `front-page.php` | Home: hero del Drop 004, novedades, texto de la página Inicio, últimas entradas y bloque de novedades. |
-| `index.php` / `archive.php` | Blog y categorías en grilla de tarjetas 16:9. |
+| `front-page.php` | Home: banner del Drop 004 a todo el ancho ("Curado pa' la calle"), novedades con botón *Agregar al carrito*, texto de la página Inicio, últimas entradas y bloque de novedades. |
+| `index.php` / `archive.php` | Blog y categorías en grilla de tarjetas 16:9. En la portada del Blog, `index.php` agrega la sección **Comunidad** (outfits, reseñas de gorras y opiniones), marcada como contenido de ejemplo. |
 | `single.php` | Entrada con cabecera azul marino, tiempo de lectura, llamada a consultar stock y navegación. |
 | `page.php` | Páginas (Colección, Nosotros, Preguntas frecuentes, Contacto). |
-| `assets/img/` | Fotos de las 8 gorras en WebP (600 × 600 px, entre 5 y 14 KB cada una) e ilustración de respaldo para las entradas sin imagen. |
+| `404.php` | Página "no encontrada" con enlaces al inicio, la colección y contacto. |
+| `assets/js/carrito.js` | Carrito sin plugins: cambia "Consultar" por "Agregar al carrito" en las tarjetas de producto, pide talla en las fitted 59FIFTY, guarda el carrito en el navegador (`localStorage`), muestra un panel lateral con cantidades y total, y envía el pedido a WhatsApp con el número configurado en Joinchat. |
+| `assets/img/` | Fotos de las 8 gorras en WebP (600 × 600 px, entre 5 y 14 KB cada una), foto del banner (`banner-drop.webp`), 4 fotos de outfits de la sección Comunidad (`outfit-*.webp`) e ilustración de respaldo para las entradas sin imagen. |
 
 ### Instrucciones para instalar mi tema en un WordPress limpio
 
@@ -65,6 +67,10 @@ altima.str vende gorras New Era originales: fitted 59FIFTY de colección, edicio
 
 **Páginas:** Inicio (portada), Colección, Blog (página de entradas), Nosotros, Preguntas frecuentes y Contacto.
 
+- **Colección:** 8 gorras con botón *Agregar al carrito* (las fitted piden talla).
+- **Nosotros:** sección "Una gorra, mil formas de llevarla" con un video en loop (sin sonido) que muestra la misma gorra con estilos distintos. El video y su portada están en la biblioteca de medios y en [`proyecto/medios/`](proyecto/medios/).
+- **Blog:** además de las entradas, la sección **Comunidad** con outfits, reseñas y opiniones de ejemplo (ficticias, con aviso visible).
+
 **Entradas del blog:**
 
 1. *Guía de tallas New Era: cómo elegir tu 59FIFTY sin equivocarte* (categoría Guías)
@@ -75,7 +81,7 @@ Cada entrada tiene imagen destacada en 16:9 (copias en [`proyecto/documentacion/
 
 ## Formulario de contacto
 
-- Está en **Contacto** con los campos Nombre, Correo, Asunto y Mensaje. Al enviar muestra: "¡Gracias! Recibimos tu mensaje y te respondemos en menos de 24 horas."
+- Está en **Contacto** con los campos Nombre, Correo y Mensaje. Al enviar muestra: "¡Gracias! Recibimos tu mensaje y te respondemos en menos de 24 horas."
 - Los mensajes llegan a **nachogalindo.puntok@gmail.com** y quedan guardados en **Flamingo > Mensajes entrantes**.
 - **Configuración de correo (WP Mail SMTP):** Mailer *Otro SMTP*, host `smtp.gmail.com`, cifrado TLS, puerto 587, autenticación activada, usuario = la cuenta de Gmail, contraseña = una **contraseña de aplicación de Google** (se crea en *Cuenta de Google > Seguridad > Verificación en dos pasos > Contraseñas de aplicaciones*). La contraseña se escribe solo en el panel de WordPress: **nunca en este repositorio**.
 - Para probar: **WP Mail SMTP > Herramientas > Prueba de correo**, y después un mensaje real desde la página Contacto.
@@ -113,7 +119,7 @@ El objetivo es poder respaldar el sitio y reinstalarlo en cualquier servidor. Se
    - **Enlaces permanentes:** entra a **Ajustes > Enlaces permanentes** y pulsa **Guardar** para regenerar el `.htaccess`.
    - **Menú y portada:** revisa **Apariencia > Menús** (ubicación *Menú principal*) y **Ajustes > Lectura** (Inicio y Blog).
    - **Correo:** vuelve a escribir la contraseña de aplicación en WP Mail SMTP (o usa el SMTP del hosting nuevo).
-5. **Probar:** que abran la portada y las 6 páginas sin errores; que se vean las fotos de las gorras y las fuentes; que el menú funcione en celular; que las 3 entradas aparezcan en el Blog; y enviar un **mensaje de prueba** desde Contacto, confirmando que aparece el aviso de "¡Gracias!", que llega al correo y que queda en Flamingo.
+5. **Probar:** que abran la portada y las 6 páginas sin errores; que el carrito agregue gorras, pida talla en las fitted y abra WhatsApp con el pedido; que se vean las fotos de las gorras y las fuentes; que el menú funcione en celular; que las 3 entradas aparezcan en el Blog; y enviar un **mensaje de prueba** desde Contacto, confirmando que aparece el aviso de "¡Gracias!", que llega al correo y que queda en Flamingo.
 
 **Si solo quieres instalar el tema** en un WordPress nuevo y crear el contenido desde cero, sigue "Instrucciones para instalar mi tema" más arriba.
 
@@ -125,6 +131,8 @@ El objetivo es poder respaldar el sitio y reinstalarlo en cualquier servidor. Se
 - **AddToAny ponía botones de compartir en todas las páginas:** en **Ajustes > AddToAny** dejé solo "Mostrar en entradas".
 - **BackWPup no generaba respaldos en InfinityFree** (el historial y los registros quedaban vacíos al pulsar *Iniciar*): el plan gratis bloquea las peticiones internas que el plugin usa para trabajar en segundo plano, y el Softaculous de InfinityFree tampoco ofrece respaldos. Por eso respaldo a mano con phpMyAdmin y el File Manager, y dejo BackWPup listo para el hosting de la etapa 2.
 - **Después de actualizar el tema, el blog seguía con estilos antiguos:** `functions.php` cargaba el CSS siempre con la versión "0.1" y el navegador usaba la copia guardada. Lo cambié para que use la versión del tema (`wp_get_theme()->get( 'Version' )`); ahora basta con subir el número de versión en `style.css`.
+- **Después de subir el tema 1.7 seguían viéndose las imágenes antiguas de los outfits:** el archivo tenía el mismo nombre y el navegador usaba la copia guardada. El servidor ya tenía la imagen nueva; basta con recargar con Ctrl + Shift + R.
+- **Una dirección que no existía mostraba el Blog vacío:** agregué `404.php` (tema 1.8).
 - **Lighthouse marcó fuentes que bloqueaban el render y dos errores de accesibilidad:** los corregí en el tema (ver [`lighthouse.md`](proyecto/documentacion/lighthouse.md)).
 
 ## Cómo me organicé
@@ -134,9 +142,11 @@ Mi plan, la carta Gantt y el plan B están en [`proyecto/documentacion/decisione
 ## Plan de continuidad y rendimiento
 
 - **Plan de continuidad (etapa 2 de mi web):** [`plan-de-continuidad.md`](proyecto/documentacion/plan-de-continuidad.md)
-- **Análisis de rendimiento con Lighthouse:** [`lighthouse.md`](proyecto/documentacion/lighthouse.md) (móvil: Rendimiento 96, Accesibilidad 100, Buenas prácticas 100, SEO 100)
+- **Análisis de rendimiento con Lighthouse:** [`lighthouse.md`](proyecto/documentacion/lighthouse.md) (última medición en móvil, 15 de diciembre: Rendimiento 98, Accesibilidad 100, Buenas prácticas 96, SEO 100)
 
 ## Uso de IA
 
 - **Claude (Anthropic):** me ayudó a traducir `DESIGN.md` y el prototipo de Stitch a las plantillas PHP y al CSS del tema, a redactar los textos de las páginas y las 3 entradas, a configurar los plugins en el panel y a escribir esta documentación. Yo definí la marca, la paleta, la proto-persona y las decisiones de `decisiones.md`, revisé el sitio en escritorio y celular, y verifiqué el formulario con un mensaje de prueba.
 - **Google Stitch:** generó el prototipo de las pantallas a partir de mi spec de diseño (Parcial 02).
+- **IA de imagen y video:** el video de Nosotros y las 4 fotos de outfits de la sección Comunidad fueron generados con IA para la maqueta; las 4 ilustraciones iniciales, el carrito, el banner y la sección Comunidad los programé con Claude. Las reseñas y opiniones de la Comunidad son **ficticias** y el sitio lo dice en un aviso visible.
+- **Imágenes de referencia:** la foto del banner del inicio es referencial para la maqueta; en la etapa 2 se reemplaza por una foto propia de altima.str (ver `plan-de-continuidad.md`).

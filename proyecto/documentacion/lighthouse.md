@@ -56,4 +56,18 @@
 
 **Tercera medición (22:23), después de reemplazar las ilustraciones por fotos reales de las gorras:** Rendimiento 95, Accesibilidad 100, Buenas prácticas 100 y SEO 100 (FCP 1,7 s y LCP 2,7 s). Las fotos no afectaron el puntaje porque las convertí a WebP de 600 × 600 px (entre 5 y 14 KB cada una), con `width` y `height` declarados para que no muevan el diseño y con carga diferida (`loading="lazy"`) salvo la del hero, que lleva `fetchpriority="high"`. Esta optimización es una tercera mejora aplicada.
 
+**Cuarta medición (15 de diciembre, 14:34), con el tema 1.7** (banner a todo el ancho, carrito en JavaScript y sección Comunidad en el Blog), en móvil con PageSpeed Insights:
+
+| Categoría | Puntaje |
+|---|---|
+| Rendimiento | **98** |
+| Accesibilidad | **100** |
+| Buenas prácticas | **96** |
+| SEO | **100** |
+
+Métricas: FCP 1,7 s · LCP 1,7 s · TBT 0 ms · CLS 0,009 · Speed Index 3,0 s. Informe: [PageSpeed Insights del 15 de diciembre](https://pagespeed.web.dev/analysis/https-altimastr-free-nf/sw4yrqkep5mivljhex184l?form_factor=mobile).
+
+- **Rendimiento subió a 98 y el LCP bajó de 2,6 s a 1,7 s**, aunque la portada ahora tiene una foto grande y un script nuevo. Dos decisiones lo explican: la foto del banner pesa 21 KB (WebP) y lleva `fetchpriority="high"`, y `carrito.js` se carga al final con `defer`, así que no bloquea el render. Es una cuarta mejora aplicada.
+- **Buenas prácticas bajó de 100 a 96** por "errores del navegador en la consola": durante el análisis, InfinityFree respondió con un **403** a algunos archivos y los redirigió a su página de error (`errors.infinityfree.net`), que el navegador no puede usar como CSS ni como script. Es la protección anti-bots del hosting gratuito, no un error del tema (en el navegador normal el sitio carga sin errores). Se resuelve con la migración a un hosting pagado de la etapa 2.
+
 > Reconozco los límites del hosting gratuito: InfinityFree comparte servidor entre muchos sitios y agrega una verificación de seguridad antes de servir la página, lo que suma tiempo de respuesta que no depende del tema. Por eso el resultado puede variar unos puntos entre mediciones.
