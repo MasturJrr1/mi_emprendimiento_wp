@@ -3,7 +3,7 @@ Theme Name: altima-str
 Theme URI: https://github.com/MasturJrr1/mi_emprendimiento_wp
 Description: Tema propio de altima.str, tienda de gorras New Era originales para la comunidad streetwear en Chile. Construido desde el tema base del curso Sitios Web y Landing Pages (MKA1203, DUOC).
 Author: Ignacio Galindo
-Version: 1.8
+Version: 1.9
 Requires at least: 6.4
 Requires PHP: 7.4
 License: GNU General Public License v2 or later
@@ -822,4 +822,12 @@ input:focus, textarea:focus, select:focus { outline: none; border: 2px solid var
 @media (max-width: 767px) {
   .grilla-outfits { gap: 12px; }
   .tarjeta-outfit figcaption { padding: 10px; font-size: 13px; }
+}
+
+/* v1.9: en celular el botón dice solo "Agregar" y el carrito no queda bajo la barra de administración */
+.admin-bar .carrito-panel { top: 32px; }
+@media (max-width: 782px) { .admin-bar .carrito-panel { top: 46px; } }
+@media (max-width: 767px) {
+  .tarjeta-producto .boton-agregar { padding-left: 8px; padding-right: 8px; white-space: nowrap; }
+  .boton-agregar .texto-largo { display: none; }
 }

@@ -114,19 +114,21 @@
 				talla = selectorTalla('', 'talla');
 			}
 
-			var boton = el('button', { type: 'button', clase: 'boton boton-agregar', texto: 'Agregar al carrito' });
+			var boton = el('button', { type: 'button', clase: 'boton boton-agregar' });
+			var textoBoton = function (t) { boton.innerHTML = t === 'Agregar al carrito' ? 'Agregar<span class="texto-largo"> al carrito</span>' : ''; if (t !== 'Agregar al carrito') { boton.textContent = t; } };
+			textoBoton('Agregar al carrito');
 			boton.addEventListener('click', function () {
 				if (talla && !talla.value) {
 					talla.focus();
 					talla.style.borderColor = 'var(--color-error)';
-					boton.textContent = 'Elige tu talla primero';
-					setTimeout(function () { boton.textContent = 'Agregar al carrito'; talla.style.borderColor = ''; }, 1800);
+					textoBoton('Elige talla');
+					setTimeout(function () { textoBoton('Agregar al carrito'); talla.style.borderColor = ''; }, 1800);
 					return;
 				}
 				agregar(producto, talla ? talla.value : '');
 				boton.classList.add('agregado');
-				boton.textContent = '✓ Agregada';
-				setTimeout(function () { boton.classList.remove('agregado'); boton.textContent = 'Agregar al carrito'; }, 1500);
+				textoBoton('✓ Agregada');
+				setTimeout(function () { boton.classList.remove('agregado'); textoBoton('Agregar al carrito'); }, 1500);
 			});
 
 			var viejo = tarjeta.querySelector('a.boton');
