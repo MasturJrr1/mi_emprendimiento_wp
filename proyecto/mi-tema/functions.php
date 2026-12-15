@@ -22,5 +22,13 @@ add_action( 'after_setup_theme', 'mi_tema_configuracion' );
 function mi_tema_estilos() {
 	// Usa la versión del tema (style.css) para que el navegador descargue el CSS nuevo en cada actualización.
 	wp_enqueue_style( 'mi-tema-estilo', get_stylesheet_uri(), array(), wp_get_theme()->get( 'Version' ) );
+
+	// Carrito (v1.5): se carga en el footer y con defer para no frenar la carga.
+	wp_enqueue_script( 'altima-carrito', get_template_directory_uri() . '/assets/js/carrito.js', array(), wp_get_theme()->get( 'Version' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	wp_localize_script( 'altima-carrito', 'altimaCarrito', array(
+		'whatsapp'  => '', // Opcional: tu número con código de país, ej. 56912345678. Si queda vacío, se usa el de Joinchat.
+		'contacto'  => home_url( '/contacto/' ),
+		'coleccion' => home_url( '/coleccion/' ),
+	) );
 }
 add_action( 'wp_enqueue_scripts', 'mi_tema_estilos' );

@@ -18,28 +18,23 @@ $novedades = array(
 $contacto = home_url( '/contacto/' );
 ?>
 
-<!-- SECCIÓN 1: hero del drop -->
-<section class="contenedor">
-	<div class="hero-drop">
-		<div>
-			<span class="etiqueta">Drop 004 · Stock limitado</span>
-			<h1>Curado pa' la calle</h1>
-			<p>Gorras New Era originales: fitted de colección, ediciones especiales y casuales para el día a día.</p>
-			<div class="botones">
-				<a class="boton boton-secundario" href="<?php echo esc_url( home_url( '/coleccion/' ) ); ?>">Ver la colección</a>
-				<a class="boton" style="border-color:#fff" href="<?php echo esc_url( $contacto ); ?>">Consultar stock</a>
-			</div>
-			<p class="datos">Quedan 8 unidades del drop · Envío a todo Chile</p>
+<!-- SECCIÓN 1: banner del drop (ocupa todo el ancho) -->
+<section class="banner-drop">
+	<img class="banner-foto" src="<?php echo esc_url( $img . 'banner-drop.webp' ); ?>" alt="Gorra New Era de los Yankees negra con logo blanco, usada en la calle" width="480" height="639" fetchpriority="high">
+	<div class="contenedor banner-contenido">
+		<span class="etiqueta">Drop 004 · Stock limitado</span>
+		<h1>Curado pa' la calle</h1>
+		<p>Gorras New Era originales: fitted de colección, ediciones especiales y casuales para el día a día.</p>
+		<div class="botones">
+			<a class="boton boton-secundario" href="<?php echo esc_url( home_url( '/coleccion/' ) ); ?>">Ver la colección</a>
+			<a class="boton boton-claro" href="#novedades">Comprar novedades</a>
 		</div>
-		<div class="hero-imagen">
-			<img src="<?php echo esc_url( $img . 'yankees-59fifty-ola-japonesa.webp' ); ?>" alt="Gorra New Era Yankees 59FIFTY azul marino con ola japonesa bordada, protagonista del Drop 004" width="600" height="600" fetchpriority="high">
-			<span class="etiqueta">Yankees 59FIFTY · Ola japonesa</span>
-		</div>
+		<p class="datos">Quedan 8 unidades del drop · Envío a todo Chile</p>
 	</div>
 </section>
 
 <!-- SECCIÓN 2: novedades -->
-<section class="seccion">
+<section class="seccion" id="novedades">
 	<div class="contenedor">
 		<div class="seccion-cabecera">
 			<div>
@@ -51,7 +46,7 @@ $contacto = home_url( '/contacto/' );
 
 		<div class="grilla-productos">
 			<?php foreach ( $novedades as $gorra ) : ?>
-				<article class="tarjeta-producto">
+				<article class="tarjeta-producto" data-linea="<?php echo esc_attr( $gorra['linea'] ); ?>">
 					<div class="imagen">
 						<img src="<?php echo esc_url( $img . $gorra['img'] ); ?>" alt="<?php echo esc_attr( $gorra['nombre'] ); ?>" width="400" height="400" loading="lazy">
 						<span class="etiqueta <?php echo esc_attr( $gorra['tag_clase'] ); ?>"><?php echo esc_html( $gorra['tag'] ); ?></span>

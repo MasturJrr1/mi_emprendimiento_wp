@@ -23,6 +23,12 @@
 			ALTIMA.STR
 		</a>
 
+		<button type="button" class="boton-carrito" data-abrir-carrito aria-label="Abrir carrito">
+			<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+			<span class="texto">Carrito</span>
+			<span class="contador" data-contador-carrito>0</span>
+		</button>
+
 		<input type="checkbox" id="menu-toggle" class="menu-toggle">
 		<label for="menu-toggle" class="menu-boton"><span class="icono-menu" aria-hidden="true"></span><span class="solo-lectores">Abrir menú</span></label>
 
