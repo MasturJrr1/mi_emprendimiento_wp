@@ -71,13 +71,13 @@ $opiniones = array(
 				<h2>Cómo la usan ustedes</h2>
 			</div>
 		</div>
-		<p class="aviso-ejemplo"><strong>Contenido de ejemplo:</strong> estas opiniones, reseñas y outfits son ficticios y fueron creados para la maqueta de un proyecto académico (Duoc UC). No corresponden a clientes reales.</p>
+		<p class="aviso-ejemplo"><strong>Contenido de ejemplo:</strong> estas opiniones, reseñas y outfits son ficticios y fueron creados para la maqueta de un proyecto académico (Duoc UC). Las fotos de outfits fueron generadas con inteligencia artificial. No corresponden a clientes reales.</p>
 
 		<h3 class="comunidad-titulo">Outfits de la comunidad</h3>
 		<div class="grilla-outfits">
 			<?php foreach ( $outfits as $o ) : ?>
 				<figure class="tarjeta-outfit">
-					<img src="<?php echo esc_url( $img . $o['img'] ); ?>" alt="<?php echo esc_attr( 'Ilustración de outfit con gorra ' . $o['gorra'] ); ?>" width="600" height="750" loading="lazy">
+					<img src="<?php echo esc_url( $img . $o['img'] ); ?>" alt="<?php echo esc_attr( 'Outfit de ejemplo con gorra ' . $o['gorra'] ); ?>" width="720" height="960" loading="lazy">
 					<figcaption>
 						<strong><?php echo esc_html( $o['quien'] ); ?></strong>
 						<span class="gorra"><?php echo esc_html( $o['gorra'] ); ?></span>
