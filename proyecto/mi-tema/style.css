@@ -3,7 +3,7 @@ Theme Name: altima-str
 Theme URI: https://github.com/MasturJrr1/mi_emprendimiento_wp
 Description: Tema propio de altima.str, tienda de gorras New Era originales para la comunidad streetwear en Chile. Construido desde el tema base del curso Sitios Web y Landing Pages (MKA1203, DUOC).
 Author: Ignacio Galindo
-Version: 1.5
+Version: 1.6
 Requires at least: 6.4
 Requires PHP: 7.4
 License: GNU General Public License v2 or later
@@ -775,4 +775,51 @@ input:focus, textarea:focus, select:focus { outline: none; border: 2px solid var
   .sitio-header .boton-carrito { margin-left: auto; }
   .boton-carrito .texto { display: none; }
   .boton-carrito { padding: 10px 12px; }
+}
+
+
+/* ==========================================================
+   COMUNIDAD EN EL BLOG (v1.6) — contenido de ejemplo
+   ========================================================== */
+.comunidad { background: #FDF3F4; }
+.aviso-ejemplo {
+  background: #fff; border: 1px dashed var(--color-rosa-fuerte);
+  border-radius: var(--radio-md); padding: 12px 16px;
+  font-size: 14px; color: var(--color-texto-suave); margin: 0 0 32px;
+}
+.comunidad-titulo { font-size: 1.4rem; margin: 40px 0 16px; }
+.comunidad-titulo:first-of-type { margin-top: 0; }
+
+.grilla-outfits { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.tarjeta-outfit { margin: 0; background: #fff; border-radius: var(--radio-md); overflow: hidden; border: 1px solid var(--color-borde); }
+.tarjeta-outfit img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.tarjeta-outfit figcaption { padding: 12px 14px 16px; font-size: 14px; line-height: 1.45; }
+.tarjeta-outfit figcaption strong { display: block; }
+.tarjeta-outfit .gorra { display: block; color: var(--color-rosa-fuerte); font-weight: 600; font-size: 13px; margin-bottom: 4px; }
+
+.grilla-resenas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.tarjeta-resena {
+  display: grid; grid-template-columns: 96px 1fr; gap: 14px;
+  background: #fff; border: 1px solid var(--color-borde); border-radius: var(--radio-md); padding: 16px;
+}
+.tarjeta-resena img { width: 96px; height: 96px; object-fit: contain; background: var(--color-fondo); border-radius: var(--radio-md); }
+.tarjeta-resena .estrellas { color: #D69A3C; letter-spacing: 2px; margin: 0 0 4px; font-size: 16px; }
+.tarjeta-resena h4 { font-size: 15px; margin: 0 0 6px; }
+.tarjeta-resena p { font-size: 14px; margin: 0 0 8px; line-height: 1.5; }
+.tarjeta-resena .quien, .tarjeta-opinion cite { font-size: 13px; font-weight: 600; color: var(--color-texto-suave); font-style: normal; }
+
+.grilla-opiniones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.tarjeta-opinion { margin: 0; border-radius: var(--radio-md); padding: 22px 22px 18px; }
+.tarjeta-opinion p { font-size: 1.05rem; line-height: 1.5; margin: 0 0 12px; color: var(--color-primario); }
+.tarjeta-opinion.tono-0 { background: var(--color-rosa); }
+.tarjeta-opinion.tono-1 { background: #DCE6F2; }
+.tarjeta-opinion.tono-2 { background: #EFE3CF; }
+
+@media (max-width: 1023px) {
+  .grilla-outfits { grid-template-columns: repeat(2, 1fr); }
+  .grilla-resenas, .grilla-opiniones { grid-template-columns: 1fr; }
+}
+@media (max-width: 767px) {
+  .grilla-outfits { gap: 12px; }
+  .tarjeta-outfit figcaption { padding: 10px; font-size: 13px; }
 }
