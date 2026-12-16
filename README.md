@@ -15,7 +15,7 @@ altima.str vende gorras New Era originales: fitted 59FIFTY de colección, edicio
 
 ## Mi tema
 
-**Tema propio:** `altima-str` (versión 1.9), construido desde `tema-base/` con los colores, tipografías y componentes de `DESIGN.md` y del prototipo de Stitch.
+**Tema propio:** `altima-str` (versión 2.0), construido desde `tema-base/` con los colores, tipografías y componentes de `DESIGN.md` y del prototipo de Stitch.
 
 - Código del tema: [`proyecto/mi-tema/`](proyecto/mi-tema/)
 - Tema listo para instalar: [`proyecto/altima-str.zip`](proyecto/altima-str.zip)
@@ -25,7 +25,7 @@ altima.str vende gorras New Era originales: fitted 59FIFTY de colección, edicio
 | `style.css` | Variables de DESIGN.md (café, azul marino, rosa, hueso; Alfa Slab One e Inter) y todos los estilos, incluido el responsive. |
 | `functions.php` | Igual que `tema-base/` (menú, imagen destacada, `title-tag` y carga del CSS), con dos cambios: el CSS se carga con la versión del tema en vez de "0.1", para que el navegador no muestre estilos antiguos después de cada actualización, y carga el script del carrito (`assets/js/carrito.js`) en el footer y con `defer`. |
 | `header.php` | Franja de envíos, logo ALTIMA.STR, menú principal con hamburguesa en celular (sin JavaScript), botón del carrito con contador y carga de las fuentes. |
-| `footer.php` | Sellos de confianza, columnas Tienda, Ayuda y altima.str, redes y frase "Pa' usar o pa' guardar." |
+| `footer.php` | Sellos de confianza, columnas Tienda, Ayuda y altima.str, redes y frase "Pa' usar o pa' guardar." Desde la versión 2.0 enlaza la Política de privacidad y la Política de cookies. |
 | `front-page.php` | Home: banner del Drop 004 a todo el ancho ("Curado pa' la calle"), novedades con botón *Agregar al carrito*, texto de la página Inicio, últimas entradas y bloque de novedades. |
 | `index.php` / `archive.php` | Blog y categorías en grilla de tarjetas 16:9. En la portada del Blog, `index.php` agrega la sección **Comunidad** (outfits, reseñas de gorras y opiniones), marcada como contenido de ejemplo. |
 | `single.php` | Entrada con cabecera azul marino, tiempo de lectura, llamada a consultar stock y navegación. |
@@ -54,7 +54,7 @@ altima.str vende gorras New Era originales: fitted 59FIFTY de colección, edicio
 | Plugin | Para qué lo uso | Gratis o de pago | Versión |
 |---|---|---|---|
 | Yoast SEO | Títulos y meta descripciones de cada página y entrada, sitemap XML | Gratis (tiene Premium) | 28.9 |
-| Contact Form 7 | Formulario de contacto (nombre, correo, asunto y mensaje) en la página Contacto | Gratis | 6.2.6 |
+| Contact Form 7 | Formulario de contacto (nombre, correo y mensaje) en la página Contacto | Gratis | 6.2.6 |
 | WP Mail SMTP | Envía los correos del formulario por Gmail (`smtp.gmail.com`), porque InfinityFree no envía correos con PHP | Gratis (tiene Pro) | 4.10.5 |
 | Flamingo | Guarda en el panel cada mensaje recibido por el formulario (respaldo si el correo falla) | Gratis | 2.6.4 |
 | AddToAny Share Buttons | Botones para compartir las entradas del blog (WhatsApp, Facebook, X y correo) | Gratis | 1.8.18 |
@@ -65,7 +65,7 @@ altima.str vende gorras New Era originales: fitted 59FIFTY de colección, edicio
 
 ## Páginas y entradas
 
-**Páginas:** Inicio (portada), Colección, Blog (página de entradas), Nosotros, Preguntas frecuentes y Contacto.
+**Páginas:** Inicio (portada), Colección, Blog (página de entradas), Nosotros, Preguntas frecuentes y Contacto. En el pie de página, además, **Política de privacidad** y **Política de cookies** (enlazadas desde el pie, no desde el menú).
 
 - **Colección:** 8 gorras con botón *Agregar al carrito* (las fitted piden talla).
 - **Nosotros:** sección "Una gorra, mil formas de llevarla" con un video en loop (sin sonido) que muestra la misma gorra con estilos distintos. El video y su portada están en la biblioteca de medios y en [`proyecto/medios/`](proyecto/medios/).
@@ -142,10 +142,13 @@ Mi plan, la carta Gantt y el plan B están en [`proyecto/documentacion/decisione
 
 ## Plan de continuidad y rendimiento
 
+- **Mejora destacada (⭐):** carrito con pedido por WhatsApp, en [`decisiones.md`](proyecto/documentacion/decisiones.md).
 - **Plan de continuidad (etapa 2 de mi web):** [`plan-de-continuidad.md`](proyecto/documentacion/plan-de-continuidad.md)
 - **Análisis de rendimiento con Lighthouse:** [`lighthouse.md`](proyecto/documentacion/lighthouse.md) (última medición en móvil, 15 de diciembre: Rendimiento 98, Accesibilidad 100, Buenas prácticas 96, SEO 100)
 
 ## Uso de IA
+
+Los prompts que usé, para qué y qué cambié después están en [`proyecto/prompts/`](proyecto/prompts/). La mejora que destaco está en la sección ⭐ de [`decisiones.md`](proyecto/documentacion/decisiones.md).
 
 - **Claude (Anthropic):** me ayudó a traducir `DESIGN.md` y el prototipo de Stitch a las plantillas PHP y al CSS del tema, a redactar los textos de las páginas y las 3 entradas, a configurar los plugins en el panel y a escribir esta documentación. Yo definí la marca, la paleta, la proto-persona y las decisiones de `decisiones.md`, revisé el sitio en escritorio y celular, y verifiqué el formulario con un mensaje de prueba.
 - **Google Stitch:** generó el prototipo de las pantallas a partir de mi spec de diseño (Parcial 02).

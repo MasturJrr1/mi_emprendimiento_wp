@@ -1,7 +1,22 @@
 # Decisiones de mi sitio
 
 **Emprendimiento:** altima.str
-**Fecha:** 4 de noviembre · **Última corrección:** 15 de diciembre (sitio en producción en [altimastr.free.nf](https://altimastr.free.nf))
+**Fecha:** 4 de noviembre · **Última corrección:** 16 de diciembre (sitio en producción en [altimastr.free.nf](https://altimastr.free.nf))
+
+## ⭐ Tema destacado: carrito con pedido por WhatsApp
+
+**Qué mejora elegí:** un carrito de compras propio, sin plugins. El visitante agrega gorras desde el home o la Colección, elige talla en las fitted 59FIFTY, ve cantidades y total en un panel lateral y envía el pedido completo por WhatsApp (gorras, tallas, total, nombre y comuna). Está en el tema desde la versión 1.5 (`assets/js/carrito.js`).
+
+**Por qué elegí esta y no otra:**
+
+- **Es lo que más acerca el sitio a vender.** Antes, cada gorra llevaba a "Consultar" (el formulario de Contacto): Carlos, mi proto-persona, tenía que escribir un mensaje por cada gorra y explicar la talla. Ahora arma su pedido en un minuto, desde el celular.
+- **Calza con cómo vendo hoy.** Mis ventas se cierran por mensaje, así que el pedido llega por WhatsApp, al mismo número de Joinchat, con todo lo que necesito para confirmar stock y envío.
+- **WooCommerce no era opción todavía.** El hosting gratuito de InfinityFree no sirve para cobrar en línea (sin SSL propio, con límites de recursos y con una verificación anti-bots). Un carrito en JavaScript no necesita servidor ni plugins y deja el paso a WooCommerce listo para la etapa 2 (ver `plan-de-continuidad.md`).
+- **No afectó el rendimiento.** El script se carga al final y con `defer`. En la medición del 15 de diciembre, el Rendimiento móvil subió a 98 y el LCP bajó de 2,6 s a 1,7 s (ver `lighthouse.md`).
+
+**Cómo lo probé:** agregué gorras con y sin talla, cambié cantidades y tallas en el panel, recargué la página para ver que el carrito se mantiene y revisé que el mensaje de WhatsApp saliera completo, en escritorio y en celular. En celular ajusté el botón para que diga solo "AGREGAR" (tema 1.9).
+
+**Límite que reconozco:** el carrito no cobra ni descuenta stock: el pago y el envío se confirman conversando. El pago en línea con WooCommerce es la primera fila del plan de la etapa 2.
 
 ## 1. Plugins (10 pts)
 
@@ -25,7 +40,7 @@ Elegí los plugins a partir de `docs/03-funcionalidades.md` y de las integracion
 | 4 | Blog | Atrae público streetwear y conecta artículos con gorras (flujo 2 de `docs/05-arquitectura.md`). |
 | 5 | Preguntas frecuentes | Da confianza: autenticidad, guía de tallas, envíos y medios de pago. |
 
-**Páginas que dejo para después:** Tienda con filtros, Ficha de producto, Carrito, Sobre altima.str, Términos y condiciones, Política de privacidad, 404.
+**Páginas que dejo para después:** Tienda con filtros, Ficha de producto, Carrito, Sobre altima.str, Términos y condiciones, Política de privacidad, 404. *(Actualización 16 dic: el carrito, la 404 y las políticas de privacidad y de cookies ya están hechos; ver la tabla de cambios.)*
 
 ## 3. Plan del tema (5 pts)
 
@@ -85,5 +100,6 @@ gantt
 | Video de identidad en Nosotros (15 dic) | Solo texto | Mostrar que una misma gorra se adapta a cualquier estilo y que estamos para ayudar a elegir. | Página Nosotros y `proyecto/medios/` |
 | Sección Comunidad en el Blog (15 dic, temas 1.6 y 1.7) | Solo entradas | Mostrar outfits, reseñas y opiniones. Como es una maqueta, el contenido es **de ejemplo** (ficticio y con fotos generadas con IA) y lo dice un aviso visible. | Página Blog e `index.php` |
 | Página 404 propia (15 dic, tema 1.8) | Una URL inexistente mostraba el Blog vacío | Orientar al visitante con enlaces al inicio, la colección y contacto. | `404.php` |
+| Políticas de privacidad y de cookies (16 dic, tema 2.0) | Política de privacidad en "páginas para después" | Informar qué datos recibo (formulario y pedidos por WhatsApp), qué guarda el navegador (carrito) y qué cookies usa el hosting. Se enlazan en el pie de página, no en el menú. | Pie de página y `footer.php` |
 
-**Decisión:** continúo con mi propuesta de tema propio (hoy en la versión 1.9, con ajustes del carrito para celular). El tema `altima-str` está activo en InfinityFree, se ve la identidad de DESIGN.md en escritorio y celular, y las 6 páginas y 3 entradas funcionan. No fue necesario activar el plan B del tema (Kadence o Blocksy); sí activé los planes B de correo (WP Mail SMTP) y de compatibilidad (actualizar WordPress), y MailPoet queda para la etapa 2.
+**Decisión:** continúo con mi propuesta de tema propio (hoy en la versión 2.0). El tema `altima-str` está activo en InfinityFree, se ve la identidad de DESIGN.md en escritorio y celular, y las 6 páginas y 3 entradas funcionan. No fue necesario activar el plan B del tema (Kadence o Blocksy); sí activé los planes B de correo (WP Mail SMTP) y de compatibilidad (actualizar WordPress), y MailPoet queda para la etapa 2.

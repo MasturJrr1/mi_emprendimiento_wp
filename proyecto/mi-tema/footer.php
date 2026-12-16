@@ -54,6 +54,10 @@
 
 		<div class="footer-final">
 			<span>&copy; <?php echo esc_html( date( 'Y' ) ); ?> altima.str · Hecho en Chile.</span>
+			<span class="footer-legal">
+				<a href="<?php echo esc_url( home_url( '/politica-de-privacidad/' ) ); ?>">Política de privacidad</a>
+				<a href="<?php echo esc_url( home_url( '/politica-de-cookies/' ) ); ?>">Política de cookies</a>
+			</span>
 			<span>Santiago · Valparaíso · Concepción</span>
 		</div>
 	</div>
