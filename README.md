@@ -160,7 +160,7 @@ Mi plan, la carta Gantt y el plan B están en [`proyecto/documentacion/decisione
 
 ## Uso de IA
 
-Los prompts que usé, para qué y qué cambié después están en [`proyecto/prompts/`](proyecto/prompts/). La mejora que destaco está en la sección ⭐ de [`decisiones.md`](proyecto/documentacion/decisiones.md).
+Los prompts que usé, para qué y qué cambié después están en [`proyecto/prompts/`](proyecto/prompts/). Mi reflexión final está en [`proyecto/examen.md`](proyecto/examen.md). La mejora que destaco está en la sección ⭐ de [`decisiones.md`](proyecto/documentacion/decisiones.md).
 
 - **Claude (Anthropic):** me ayudó a traducir `DESIGN.md` y el prototipo de Stitch a las plantillas PHP y al CSS del tema, a redactar los textos de las páginas y las 3 entradas, a configurar los plugins en el panel y a escribir esta documentación. Yo definí la marca, la paleta, la proto-persona y las decisiones de `decisiones.md`, revisé el sitio en escritorio y celular, y verifiqué el formulario con un mensaje de prueba.
 - **Google Stitch:** generó el prototipo de las pantallas a partir de mi spec de diseño (Parcial 02).
