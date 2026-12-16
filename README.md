@@ -88,6 +88,8 @@ Cada entrada tiene imagen destacada en 16:9 (copias en [`proyecto/documentacion/
 
 ## Respaldo y reinstalación en otro servidor
 
+> **📦 Respaldo real del sitio (16 de diciembre de 2026):** [`proyecto/respaldo/`](proyecto/respaldo/). Incluye la base de datos completa exportada con phpMyAdmin (`altima-str-db-2026-12-16.sql`, con correos, contraseñas y claves ocultos porque el repo es público) y las instrucciones para restaurarla. El tema y los medios también están en el repo.
+
 El objetivo es poder respaldar el sitio y reinstalarlo en cualquier servidor. Se respaldan dos cosas:
 
 - **Los archivos de WordPress:** `wp-content/themes/altima-str`, `wp-content/plugins` y `wp-content/uploads`.
