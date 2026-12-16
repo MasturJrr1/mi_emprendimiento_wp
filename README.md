@@ -86,6 +86,16 @@ Cada entrada tiene imagen destacada en 16:9 (copias en [`proyecto/documentacion/
 - **Configuración de correo (WP Mail SMTP):** Mailer *Otro SMTP*, host `smtp.gmail.com`, cifrado TLS, puerto 587, autenticación activada, usuario = la cuenta de Gmail, contraseña = una **contraseña de aplicación de Google** (se crea en *Cuenta de Google > Seguridad > Verificación en dos pasos > Contraseñas de aplicaciones*). La contraseña se escribe solo en el panel de WordPress: **nunca en este repositorio**.
 - Para probar: **WP Mail SMTP > Herramientas > Prueba de correo**, y después un mensaje real desde la página Contacto.
 
+## Pantallazos del sitio
+
+| Entorno | Captura |
+|---|---|
+| **Producción** (InfinityFree, escritorio) | [`home-escritorio.jpg`](proyecto/documentacion/img/home-escritorio.jpg) |
+| **Producción** (celular) | [`sitio-movil.jpg`](proyecto/documentacion/img/sitio-movil.jpg) |
+| **Local** | No tengo: ver la nota de abajo. |
+
+> **Nota sobre Local:** desarrollé y probé el sitio directamente en producción, en InfinityFree, sin pasar por Local WP. Las pruebas las hice en el sitio publicado, en escritorio y en celular, y cada versión del tema quedó registrada en el historial de commits. Por eso no tengo un pantallazo del sitio en Local. Si hace falta montarlo en Local, el repo tiene todo lo necesario: el tema en [`proyecto/altima-str.zip`](proyecto/altima-str.zip) y la base de datos en [`proyecto/respaldo/`](proyecto/respaldo/), con los pasos de restauración. En la etapa 2 usaré Local para probar los cambios antes de publicarlos (por ejemplo, WooCommerce), para no hacer pruebas en el sitio en vivo.
+
 ## Respaldo y reinstalación en otro servidor
 
 > **📦 Respaldo real del sitio (16 de diciembre de 2026):** [`proyecto/respaldo/`](proyecto/respaldo/). Incluye la base de datos completa exportada con phpMyAdmin (`altima-str-db-2026-12-16.sql`, con correos, contraseñas y claves ocultos porque el repo es público) y las instrucciones para restaurarla. El tema y los medios también están en el repo.
